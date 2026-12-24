@@ -1,4 +1,4 @@
-import { BlogHeader, BlogFooter } from "@/components/blog/blog-shell"
+import { StudioFooter, StudioNav } from "@/components/studio/studio-frame"
 import styles from "@/components/blog/blog-detail.module.css"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }: Props) {
   })
   return <div className={styles.page}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    <BlogHeader />
+    <StudioNav here="บทความ" active="articles" />
     <main id="blog-main" className={styles.main}>
       <nav className={styles.breadcrumb} aria-label="เส้นทางนำทาง"><Link href="/blog"><ArrowLeft size={15} aria-hidden="true" /> บทความทั้งหมด</Link><span>{post.category}</span></nav>
       <header className={styles.hero}>
@@ -96,6 +96,6 @@ export default async function BlogPostPage({ params }: Props) {
       </div>
       <nav className={styles.related} aria-label="อ่านบทความต่อ">{[prev, next].filter(p=>p !== null).map(p=><Link href={`/blog/${p.slug}`} key={p.slug}><span>อ่านต่อ / {p.category}</span><strong className={styles.relatedTitle}>{p.title}</strong><ArrowUpRight size={22} aria-hidden="true" /></Link>)}</nav>
       <section className={styles.cta}><div><p className={styles.eyebrow}>FROM IDEAS TO YOUR WEBSITE</p><h2>เปลี่ยนไอเดีย<br />ให้เป็นเว็บไซต์ของคุณ.</h2><p>คุยเรื่องเป้าหมายและวางแผนเว็บไซต์ไปด้วยกัน</p></div><Link href="/#contact">เริ่มโปรเจกต์กัน <ArrowUpRight size={20} aria-hidden="true" /></Link></section>
-    </main><BlogFooter />
+    </main><StudioFooter />
   </div>
 }

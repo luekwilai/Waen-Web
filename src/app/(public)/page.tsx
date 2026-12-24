@@ -1,13 +1,12 @@
-import CreativeHome from "@/components/creative-home/page"
+import { StudioHome } from "@/components/studio/studio-home"
 import { packages, questions } from "@/components/creative-home/home-content"
 import type { Metadata } from "next"
-import { getParticleBackgroundConfig } from "@/lib/queries"
 
 const SITE_URL = "https://waenweb.com"
 const TITLE = "รับทำเว็บไซต์ธุรกิจ & WordPress | ออกแบบเว็บ SEO-ready – WAENWEB"
 const DESCRIPTION =
   "รับทำเว็บไซต์ธุรกิจ WordPress และร้านค้าออนไลน์ ออกแบบเฉพาะแบรนด์ รองรับมือถือ วางโครงสร้าง SEO พร้อมดูแลหลังส่งมอบ เริ่มต้น 10,000 บาท ปรึกษาฟรี"
-const OG_IMAGE = `${SITE_URL}/creative-home/images/pricing/custom-package.webp`
+const OG_IMAGE = `${SITE_URL}/studio/og.jpg`
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${SITE_URL}/`,
-    images: [{ url: OG_IMAGE, width: 1400, height: 700, alt: "WAENWEB รับทำเว็บไซต์ธุรกิจและ WordPress" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "WAENWEB รับทำเว็บไซต์ธุรกิจและ WordPress" }],
   },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
 }
@@ -84,9 +83,7 @@ const jsonLd = {
   ],
 }
 
-export default async function HomePage() {
-  const initialParticleConfig = await getParticleBackgroundConfig()
-
+export default function HomePage() {
   return (
     <>
       <script
@@ -94,7 +91,7 @@ export default async function HomePage() {
         // Escape "<" so content can never close the script tag early.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <CreativeHome initialParticleConfig={initialParticleConfig} />
+      <StudioHome />
     </>
   )
 }

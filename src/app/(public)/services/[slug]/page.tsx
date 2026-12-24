@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowUpRight, Check, Clock } from "lucide-react"
-import { BlogHeader, BlogFooter } from "@/components/blog/blog-shell"
+import { StudioFooter, StudioNav } from "@/components/studio/studio-frame"
 import { packages } from "@/components/creative-home/home-content"
 import portfolioProjects from "@/components/creative-home/portfolio-data.json"
 import { SERVICES, getService } from "@/lib/services"
@@ -89,7 +89,7 @@ export default async function ServicePage({ params }: Props) {
   return (
     <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <BlogHeader />
+      <StudioNav here="บริการ" active="services" />
       <main className={styles.main}>
         <nav className={styles.breadcrumb} aria-label="เส้นทางนำทาง">
           <Link href="/#services"><ArrowLeft size={15} aria-hidden="true" /> บริการทั้งหมด</Link>
@@ -199,7 +199,7 @@ export default async function ServicePage({ params }: Props) {
           <Link className={styles.primary} href="/#contact">เริ่มโปรเจกต์กัน <ArrowUpRight size={18} aria-hidden="true" /></Link>
         </section>
       </main>
-      <BlogFooter />
+      <StudioFooter />
     </div>
   )
 }

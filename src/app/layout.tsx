@@ -1,24 +1,7 @@
 import type { Metadata } from "next";
-import { Noto_Sans_Thai, Geist_Mono, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Noto_Sans_Thai, Geist_Mono } from "next/font/google";
+import { studioLatin, studioThai } from "./fonts";
 import "./globals.css";
-import "@/components/creative-home/typography-tokens.css";
-import "@/components/creative-home/globals.css";
-import "@/components/creative-home/enhancements.css";
-import "@/components/creative-home/viewport.css";
-import "@/components/creative-home/particle-theme.css";
-import "@/components/creative-home/card-backdrops.css";
-import "@/components/creative-home/particle-background.css";
-import "@/components/creative-home/portfolio.css";
-import "@/components/creative-home/portfolio-carousel.css";
-import "@/components/creative-home/quote-calculator.css";
-import "@/components/creative-home/service-images.css";
-import "@/components/creative-home/site-footer.css";
-import "@/components/creative-home/site-header.css";
-import "@/components/creative-home/studio-content.css";
-import "@/components/creative-home/editorial-articles.css";
-import "@/components/creative-home/work-process.css";
-import "@/components/creative-home/contact-form.css";
-import "@/components/creative-home/radius-consistency.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -35,21 +18,6 @@ const notoSansThai = Noto_Sans_Thai({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-  display: "swap",
-});
-
-// Display and label fonts of the public site; CSS uses them via var(--font-inter) / var(--font-plex-mono).
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -81,10 +49,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th" suppressHydrationWarning>
+    <html lang="th" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${notoSansThai.variable} ${geistMono.variable} ${inter.variable} ${plexMono.variable} antialiased font-sans text-slate-900 dark:text-slate-300 transition-colors duration-500`}
+        className={`${notoSansThai.variable} ${geistMono.variable} ${studioLatin.variable} ${studioThai.variable} antialiased font-sans text-slate-900 dark:text-slate-300 transition-colors duration-500`}
       >
         <ThemeProvider
           attribute="class"

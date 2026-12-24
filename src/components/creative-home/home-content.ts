@@ -14,3 +14,8 @@ export const questions:[string,string][]=[
  ['เว็บไซต์ร้านค้าเชื่อมต่อ WooCommerce หรือ Payment Gateway ได้ไหม?','สามารถวางระบบ WooCommerce และเชื่อมต่อ Payment Gateway ได้ โดยรายละเอียดผู้ให้บริการ ขอบเขตฟีเจอร์ และค่าใช้จ่ายยืนยันแยกกันก่อนเริ่มงาน'],
  ['ทำ SEO แล้วเว็บไซต์จะติดอันดับแน่นอนไหม?','เราวางโครงสร้าง SEO ตามขอบเขตของแต่ละแพ็กเกจ แต่ผลการจัดอันดับขึ้นอยู่กับหลายปัจจัย จึงไม่รับประกันอันดับบน Search Engine'],
 ];
+export const articles=[
+ {category:'Web Design',minutes:7,title:'เทรนด์เว็บไซต์ปี 2026 ที่ธุรกิจไทยควรรู้และเตรียมรับมือ',summary:'มองแนวโน้มเว็บไซต์ปี 2026 และสิ่งที่ธุรกิจไทยควรเตรียมตัวให้พร้อม',image:'/studio/img/a-trends.webp',href:'/blog/website-2026-trend-thurai-thai-tong-ru'},
+ {category:'SEO',minutes:7,title:'Content Marketing สำหรับธุรกิจไทย ทำเองได้ไม่ต้องจ้างเอเจนซี่แพงๆ',summary:'แนวทางเริ่มทำ Content Marketing สำหรับธุรกิจไทยด้วยตัวเองอย่างเป็นระบบ',image:'/studio/img/a-content.webp',href:'/blog/content-marketing-samnab-website-thurakit-thai'},
+ {category:'Analytics',minutes:8,title:'อ่าน Analytics ยังไงให้เป็นประโยชน์ต่อธุรกิจ ไม่ใช่แค่ดูตัวเลข',summary:'ทำความเข้าใจ Analytics เพื่อเปลี่ยนตัวเลขบนเว็บไซต์ให้เป็นข้อมูลช่วยตัดสินใจ',image:'/studio/img/a-analytics.webp',href:'/blog/an-analytics-website-yang-rai-hai-pen-prayot-tor-thurakit'},
+];

@@ -15,10 +15,10 @@
     "title": "A-Factory",
     "category": "E-Commerce",
     "description": "เว็บไซต์แคตตาล็อกเครื่องมือและวัสดุทันตกรรม แบ่งหมวดตั้งแต่เก้าอี้ทำฟัน อุปกรณ์จัดฟัน ไปจนถึงระบบถ่ายภาพดิจิทัล",
-    "desktopImage": "https://waenweb.com/_next/image?url=https%3A%2F%2Fmmqfjn7valynr6m3.public.blob.vercel-storage.com%2Fprojects%2F1771845802433-afactory-co-th.jpg&w=828&q=75",
+    "desktopImage": "/studio/img/afactory.webp",
     "mobileImage": "https://waenweb.com/_next/image?url=https%3A%2F%2Fmmqfjn7valynr6m3.public.blob.vercel-storage.com%2Fprojects%2F1771845806873-afactory-co-th_mobile.jpg&w=384&q=75",
     "websiteUrl": "https://afactory.co.th/",
-    "sourceDesktopImage": "https://mmqfjn7valynr6m3.public.blob.vercel-storage.com/projects/1771845802433-afactory-co-th.jpg",
+    "sourceDesktopImage": "https://waenweb.com/studio/img/afactory.webp",
     "sourceMobileImage": "https://mmqfjn7valynr6m3.public.blob.vercel-storage.com/projects/1771845806873-afactory-co-th_mobile.jpg"
   },
   {
@@ -103,10 +103,10 @@
     "title": "Smile Gallery Kids clinic",
     "category": "Corporate",
     "description": "เว็บไซต์ทันตกรรมสำหรับเด็ก แนะนำบริการและทีมทันตแพทย์เฉพาะทาง พร้อมความรู้เรื่องการดูแลฟันในแต่ละช่วงวัย",
-    "desktopImage": "https://waenweb.com/_next/image?url=https%3A%2F%2Fmmqfjn7valynr6m3.public.blob.vercel-storage.com%2Fprojects%2F1773398344659-Home-Smail-gallery-Kids-Smile-Gallery-Kids.jpg&w=828&q=75",
+    "desktopImage": "/studio/img/kids.webp",
     "mobileImage": "https://waenweb.com/_next/image?url=https%3A%2F%2Fmmqfjn7valynr6m3.public.blob.vercel-storage.com%2Fprojects%2F1773398348626-Home-Smail-gallery-Kids-Smile-Gallery-Kids%2520MB.jpg&w=384&q=75",
     "websiteUrl": "https://www.smilegallerykids.clinic/",
-    "sourceDesktopImage": "https://mmqfjn7valynr6m3.public.blob.vercel-storage.com/projects/1773398344659-Home-Smail-gallery-Kids-Smile-Gallery-Kids.jpg",
+    "sourceDesktopImage": "https://waenweb.com/studio/img/kids.webp",
     "sourceMobileImage": "https://mmqfjn7valynr6m3.public.blob.vercel-storage.com/projects/1773398348626-Home-Smail-gallery-Kids-Smile-Gallery-Kids%20MB.jpg"
   },
   {

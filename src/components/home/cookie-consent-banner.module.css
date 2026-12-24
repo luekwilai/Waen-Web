@@ -1,0 +1,10 @@
+.card{position:fixed;z-index:35;right:16px;bottom:16px;width:min(300px,calc(100vw - 32px));background:#fff;color:#08281b;color-scheme:light;border-radius:22px;padding:16px 18px;box-shadow:0 10px 34px #08281b40;font:400 15px/1.55 var(--font-w27-latin),var(--font-w27-thai),system-ui,sans-serif;animation:rise .6s cubic-bezier(.2,.9,.2,1)}
+.card a{text-decoration:underline;text-underline-offset:.25em}
+.card div{display:flex;gap:8px;margin-top:10px}
+.card button{flex:1;min-height:44px;padding:0 8px;border:1.5px solid #08281b;border-radius:99px;background:none;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.card button:hover{background:#08281b;color:#c9ff4d}
+.card :focus-visible{outline:3px solid #3b1fff;outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@media(min-width:901px) and (max-width:1460px){.card{bottom:92px}}
+@media(max-width:900px){.card{left:12px;right:12px;bottom:12px;width:auto;transition:bottom .5s cubic-bezier(.2,.9,.2,1)}:global(body:has(#act.on)) .card{bottom:82px}}
+@media(prefers-reduced-motion:reduce){.card{animation:none;transition:none}}

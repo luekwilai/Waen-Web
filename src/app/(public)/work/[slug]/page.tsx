@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react"
-import { BlogHeader, BlogFooter } from "@/components/blog/blog-shell"
+import { StudioFooter, StudioNav } from "@/components/studio/studio-frame"
 import portfolioProjects from "@/components/creative-home/portfolio-data.json"
 import { CASE_STUDIES, getCaseStudy } from "@/lib/case-studies"
 import { getService } from "@/lib/services"
@@ -84,7 +84,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <div className={styles.page}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <BlogHeader />
+      <StudioNav here="ผลงาน" active="portfolio" />
       <main className={styles.main}>
         <nav className={styles.breadcrumb} aria-label="เส้นทางนำทาง">
           <Link href="/work"><ArrowLeft size={15} aria-hidden="true" /> ผลงานทั้งหมด</Link>
@@ -170,7 +170,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </nav>
       </main>
-      <BlogFooter />
+      <StudioFooter />
     </div>
   )
 }

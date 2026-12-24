@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
-import { BlogHeader, BlogFooter } from "@/components/blog/blog-shell"
+import { StudioFooter, StudioNav } from "@/components/studio/studio-frame"
 import portfolioProjects from "@/components/creative-home/portfolio-data.json"
 import { CASE_STUDIES } from "@/lib/case-studies"
 import styles from "@/components/marketing/landing.module.css"
@@ -22,7 +22,7 @@ export default function WorkIndexPage() {
 
   return (
     <div className={styles.page}>
-      <BlogHeader />
+      <StudioNav here="ผลงาน" active="portfolio" />
       <main className={styles.main}>
         <nav className={styles.breadcrumb} aria-label="เส้นทางนำทาง">
           <Link href="/#portfolio"><ArrowLeft size={15} aria-hidden="true" /> กลับหน้าแรก</Link>
@@ -49,7 +49,7 @@ export default function WorkIndexPage() {
           </div>
         </section>
       </main>
-      <BlogFooter />
+      <StudioFooter />
     </div>
   )
 }

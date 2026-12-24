@@ -141,7 +141,7 @@ export function InquiriesPageClient({ initialInquiries }: { initialInquiries: Ad
               inquiries.map((inquiry) => (
                 <TableRow key={inquiry.id} className="border-slate-200 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors group">
                   <TableCell className="font-semibold text-slate-900 dark:text-white pl-6 py-4">{inquiry.name}</TableCell>
-                  <TableCell className="text-slate-600 dark:text-slate-400 py-4 font-medium">{inquiry.email}</TableCell>
+                  <TableCell className="text-slate-600 dark:text-slate-400 py-4 font-medium">{inquiry.email || inquiry.phone || "-"}</TableCell>
                   <TableCell className="text-slate-600 dark:text-slate-400 py-4 font-medium">{formatDate(inquiry.createdAt)}</TableCell>
                   <TableCell className="py-4">
                     <Badge className={`${statusLabels[inquiry.status].color} font-medium px-2.5 py-0.5 rounded-full`}>
@@ -188,7 +188,7 @@ export function InquiriesPageClient({ initialInquiries }: { initialInquiries: Ad
                 </div>
                 <div>
                   <p className="font-semibold text-slate-900 dark:text-white">{selectedInquiry.name}</p>
-                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{selectedInquiry.email}</p>
+                  <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{selectedInquiry.email || "ไม่ได้ระบุอีเมล"}</p>
                 </div>
               </div>
 

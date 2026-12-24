@@ -157,6 +157,6 @@ function CustomCursorImpl() {
 
 export function CustomCursor() {
   const pathname = usePathname()
-  if (pathname === "/" || pathname.startsWith("/blog")) return null
+  if (!pathname.startsWith("/admin")) return null
   return <CustomCursorImpl />
 }

@@ -28,7 +28,8 @@ type InquiryEmailResult = {
 
 const inquirySchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(120, "Name is too long"),
-  email: z.string().trim().pipe(z.email("Invalid email address")).transform((value) => value.toLowerCase()),
+  // Optional: the form asks for a phone number or LINE ID, and e-mail only if the visitor prefers it.
+  email: z.union([z.literal(""), z.string().trim().pipe(z.email("Invalid email address")).transform((value) => value.toLowerCase())]).optional().transform((value) => value ?? ""),
   company: z.string().trim().max(120, "Company is too long").optional().nullable().transform((value) => value || null),
   message: z.string().trim().max(5000, "Message is too long").optional(),
   details: z.string().trim().max(2000, "Details are too long").optional(),
@@ -74,14 +75,15 @@ async function sendInquiryNotification(recipientEmail: string, inquiry: InquiryP
     body: JSON.stringify({
       from: fromEmail,
       to: [recipientEmail],
-      reply_to: inquiry.email,
+      ...(inquiry.email ? { reply_to: inquiry.email } : {}),
       subject,
-      text: `New inquiry from WAENWEB\n\nName: ${inquiry.name}\nEmail: ${inquiry.email}\nCompany: ${company}\nInquiry ID: ${inquiry.id}\n\n${inquiry.message}`,
+      text: `New inquiry from WAENWEB\n\nName: ${inquiry.name}\nPhone / LINE: ${inquiry.phone || "-"}\nEmail: ${inquiry.email || "-"}\nCompany: ${company}\nInquiry ID: ${inquiry.id}\n\n${inquiry.message}`,
       html: `
         <div style="font-family:Arial,sans-serif;line-height:1.6;color:#0f172a">
           <h2 style="margin:0 0 16px">New inquiry from WAENWEB contact form</h2>
           <p><strong>Name:</strong> ${escapeHtml(inquiry.name)}</p>
-          <p><strong>Email:</strong> ${escapeHtml(inquiry.email)}</p>
+          <p><strong>Phone / LINE:</strong> ${escapeHtml(inquiry.phone || "-")}</p>
+          <p><strong>Email:</strong> ${escapeHtml(inquiry.email || "-")}</p>
           <p><strong>Company:</strong> ${escapeHtml(company)}</p>
           <p><strong>Inquiry ID:</strong> ${escapeHtml(inquiry.id)}</p>
           <div style="margin-top:16px;padding:16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0">
@@ -161,6 +163,7 @@ export async function POST(request: Request) {
     }
 
     const input = parsed.data as typeof parsed.data & { phone?: string; contact?: string; business?: string; budget?: string; timeline?: string; details?: string; selection?: unknown }
+    if (!input.email && !input.contact && !input.phone) return NextResponse.json({ error: "A phone number, LINE ID or e-mail is required" }, { status: 400 })
     const primaryMessage = input.message || input.details || ""
     if (primaryMessage.trim().length < 10) return NextResponse.json({ error: "Message is too short" }, { status: 400 })
     if (primaryMessage.trim().length > 5000) return NextResponse.json({ error: "Message is too long" }, { status: 400 })

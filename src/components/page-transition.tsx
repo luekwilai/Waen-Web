@@ -1,26 +1,11 @@
-"use client"
+import "@/components/studio/studio.css"
 
-import { motion } from "framer-motion"
-
+/** Page change: the four bars of the logo lift away. CSS only, so the content is in the page from the first byte. */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative flex-1 flex flex-col w-full h-full overflow-x-clip">
-      <motion.div
-        className="pointer-events-none fixed inset-0 z-[9999] origin-top bg-slate-950/100"
-        initial={{ scaleY: 1 }}
-        animate={{ scaleY: 0 }}
-        transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
-        style={{ willChange: "transform" }}
-      />
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-        className="flex-1 flex flex-col w-full h-full"
-      >
-        {children}
-      </motion.div>
-    </div>
+    <>
+      <div className="w27-lift" aria-hidden="true"><i /><i /><i /><i /></div>
+      {children}
+    </>
   )
 }

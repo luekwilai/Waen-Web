@@ -42,7 +42,7 @@ export const homeMarkup = () => `
     <div class="go"><a class="b" href="#contact">คุยเรื่องเว็บไซต์ของคุณ ${icon('arrow-up-right')}</a><a class="b o" href="#pricing">ดูแพ็กเกจ ${icon('arrow-down')}</a></div>
     <ul class="two"><li>${icon('pen-tool')} ออกแบบเพื่อแบรนด์คุณ</li><li>${icon('code-xml')} พัฒนาอย่างใส่ใจ</li></ul>
   </div>
-  <div class="cap"><div><strong id="nm" aria-live="polite">SV AND P</strong>${icon('move-horizontal')} ลากแท่งกระจกได้</div><button class="b" id="nx">เว็บถัดไป ${icon('arrow-right')}</button></div>
+  <div class="cap"><div><strong id="nm" aria-live="polite">SV AND P</strong><span class="dh">${icon('move-horizontal')} ลากแท่งกระจกได้</span></div><button class="b" id="nx">เว็บถัดไป ${icon('arrow-right')}</button></div>
 </header>
 
 <main id="main">

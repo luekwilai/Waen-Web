@@ -6,5 +6,7 @@
 .card :focus-visible{outline:3px solid #3b1fff;outline-offset:2px}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}}
 @media(min-width:901px) and (max-width:1460px){.card{bottom:92px}}
-@media(max-width:900px){.card{left:12px;right:12px;bottom:12px;width:auto;transition:bottom .5s cubic-bezier(.2,.9,.2,1)}:global(body:has(#act.on)) .card{bottom:82px}}
+@media(max-width:900px){.card{left:12px;right:12px;bottom:12px;width:auto;transition:bottom .5s cubic-bezier(.2,.9,.2,1)}:global(body:has(#act.on)) .card{bottom:82px}
+/* the pinned process scene needs the bottom of the screen: step aside, come back after it */
+.card{transition:bottom .5s cubic-bezier(.2,.9,.2,1),opacity .25s,visibility .25s}:global(html[data-sec=process]) .card{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.card{animation:none;transition:none}}

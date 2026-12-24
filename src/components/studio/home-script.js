@@ -90,7 +90,7 @@ $('#fm').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('#send'),d=O
   catch(err){fail(err instanceof TypeError?'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่ ข้อมูลที่กรอกยังอยู่ครบ':err.message)}finally{b.disabled=false;b.innerHTML=old}};
 
 /* ---------- dock, menu, cookies, wordmark ---------- */
-let here='';const setHere=id=>{if(id===here)return;here=id;const x=SECTIONS.find(q=>q.id===id),el=$('#sec');$$('#dock a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id&&!a.matches('.cta')));$$('#ml a').forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+let here='';const setHere=id=>{if(id===here)return;here=id;document.documentElement.dataset.sec=id;const x=SECTIONS.find(q=>q.id===id),el=$('#sec');$$('#dock a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id&&!a.matches('.cta')));$$('#ml a').forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
   const t=x?x.name:'waenweb';if(el.textContent.trim()===t)return;el.innerHTML=`<span>${t}</span>`;if(!calm)el.firstChild.animate([{transform:'translateY(110%)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.9,.2,1)'})};
 /* menu: four bars rise, links follow; choosing a link jumps behind the bars, then they lift away */
 const closeM=initMenu(root,{signal,calm});$$('#ml a').forEach(a=>a.onclick=e=>{e.preventDefault();closeM(a.hash)});
@@ -176,5 +176,5 @@ const start=()=>{
 const flat=()=>{root.classList.add('nogl');let k=0;$('#nx').onclick=()=>{k=(k+1)%W.length;$('#fall').src=`/studio/img/${W[k].key}.webp`;$('#nm').textContent=W[k].title}};
 try{gl?start():flat()}catch(e){console.warn(e);flat()}
 
-return()=>{dead=true;ac.abort();observers.forEach(o=>o.disconnect());gl?.getExtension('WEBGL_lose_context')?.loseContext()};
+return()=>{dead=true;delete document.documentElement.dataset.sec;ac.abort();observers.forEach(o=>o.disconnect());gl?.getExtension('WEBGL_lose_context')?.loseContext()};
 }

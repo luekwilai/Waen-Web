@@ -17,11 +17,11 @@ export function LineFloatButton({ lineId }: { lineId: string }) {
       aria-label="ติดต่อผ่าน Line"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="fixed bottom-4 right-4 z-[25] hidden min-[901px]:flex items-center gap-3 group"
+      className="fixed bottom-4 right-4 z-[25] hidden min-[901px]:max-[1020px]:bottom-[92px] min-[901px]:block"
     >
       {/* Tooltip */}
       <div
-        className={`transition-all duration-300 ${hovered ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2 pointer-events-none"}`}
+        className={`pointer-events-none absolute right-0 bottom-full mb-2 transition-all duration-300 ${hovered ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2"}`}
       >
         <div className="bg-white text-slate-800 text-sm font-semibold px-4 py-2 rounded-full shadow-lg border border-slate-200 whitespace-nowrap">
           คุยกับเราทาง LINE

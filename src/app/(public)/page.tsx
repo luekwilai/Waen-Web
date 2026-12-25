@@ -1,5 +1,6 @@
 import { StudioHome } from "@/components/studio/studio-home"
 import { packages, questions } from "@/components/creative-home/home-content"
+import { SERVICES } from "@/lib/services"
 import type { Metadata } from "next"
 
 const SITE_URL = "https://waenweb.com"
@@ -33,12 +34,14 @@ const jsonLd = {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#organization`,
       name: "WAENWEB",
+      alternateName: ["waenweb", "waenweb.com", "Waen Web"],
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/apple-touch-icon.png`,
       image: OG_IMAGE,
       description: DESCRIPTION,
       email: "thawatsak28@gmail.com",
       areaServed: { "@type": "Country", name: "Thailand" },
+      knowsAbout: SERVICES.map((service) => service.keyword),
       knowsLanguage: ["th", "en"],
       priceRange: "฿10,000 - ฿35,900",
       sameAs: ["https://line.me/ti/p/~thawatsak"],
@@ -58,7 +61,7 @@ const jsonLd = {
           description: `${p.desc} · ${p.features.join(" · ")}`,
           price: toPrice(p.price),
           priceCurrency: "THB",
-          url: `${SITE_URL}/#pricing`,
+          url: `${SITE_URL}/pricing`,
           itemOffered: { "@type": "Service", name: `รับทำเว็บไซต์ ${p.name}`, serviceType: "Web design and development" },
         })),
       },
@@ -68,6 +71,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: "WAENWEB",
+      alternateName: "waenweb",
       inLanguage: "th-TH",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },

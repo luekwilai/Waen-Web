@@ -4,6 +4,8 @@ import { SERVICES } from "@/lib/services"
 import { CASE_STUDIES } from "@/lib/case-studies"
 
 // lastModified should reflect real content changes, not build time, so search engines keep trusting it.
+const HOME_UPDATED = new Date("2026-12-25")
+const PRICING_UPDATED = new Date("2026-12-25")
 const LEGAL_UPDATED = new Date("2026-03-13")
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -34,7 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   return [
-    { url: base, changeFrequency: "weekly", priority: 1 },
+    { url: base, lastModified: HOME_UPDATED, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/pricing`, lastModified: PRICING_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     ...serviceEntries,
     { url: `${base}/work`, lastModified: new Date(Math.max(...CASE_STUDIES.map((s) => new Date(s.updated).getTime()))), changeFrequency: "monthly", priority: 0.8 },
     ...caseStudyEntries,

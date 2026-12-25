@@ -2,6 +2,7 @@
 // It is plain markup (not JSX) because the page is animated directly in the DOM and React must not re-render it.
 import { articles, questions } from "@/components/creative-home/home-content"
 import { CALC_FEATURES, EMAIL, LINE_URL, PRESETS, SCENE, STEPS, WORKS, baht, type Work } from "./home-data"
+import { SERVICES } from "@/lib/services"
 import { brand, icon } from "./icons"
 
 const workLinks = (work: Work) =>
@@ -34,7 +35,7 @@ export const homeMarkup = () => `
 <!-- HERO: sketch outside the glass, finished site inside it -->
 <header id="hero">
   <canvas id="gl" role="img" aria-label="แท่งกระจกสี่แท่งรูปโลโก้ waenweb ลากไปบนภาพร่างเว็บไซต์เพื่อเผยเว็บไซต์จริง"></canvas>
-  <img id="fall" src="/studio/img/svnp.webp" alt="ตัวอย่างเว็บไซต์ที่ออกแบบโดย waenweb">
+  <img id="fall" src="/studio/img/svnp.webp" fetchpriority="high" width="760" height="1140" alt="ตัวอย่างเว็บไซต์ที่ออกแบบโดย waenweb">
   <div class="top"><a class="logo" href="#hero" aria-label="waenweb หน้าแรก"><svg viewBox="0 0 94 64" aria-hidden="true" fill="currentColor"><rect width="20" height="64" rx="10"/><rect x="24.6" y="27" width="20" height="37" rx="10"/><rect x="49.2" y="12" width="20" height="52" rx="10"/><rect x="74" width="20" height="64" rx="10"/></svg>waenweb<sup>®</sup></a><p>Available for your next project</p></div>
   <div class="hc">
     <h1><span>จากไอเดียของคุณ</span><span>สู่เว็บไซต์ที่ใช่.</span></h1>
@@ -76,6 +77,7 @@ export const homeMarkup = () => `
     <article class="d6"><header><h3>รู้ทุกขั้นตอนของงาน</h3><p>วางแผนร่วมกันตั้งแต่เริ่ม พร้อมกำหนดส่งมอบที่ตกลงกันอย่างชัดเจน</p></header>
       <div class="dm"><p class="try">${icon('pointer')} แตะแต่ละขั้นเพื่อดูว่าเราทำอะไร</p><div class="ln" id="ln">${STEPS.map((step) => `<button>${step.title}</button>`).join("")}</div><p id="lt" aria-live="polite" style="font-size:18px"></p></div></article>
   </div>
+  <nav class="sv" aria-label="บริการของเรา"><p><b>ดูรายละเอียดและราคาแต่ละบริการ</b></p>${SERVICES.map((service) => `<a class="b o" href="/services/${service.slug}">${service.keyword} ${icon("arrow-up-right")}</a>`).join("")}</nav>
 </section>
 
 <!-- PROCESS: one page assembles itself through four states -->
@@ -87,7 +89,7 @@ export const homeMarkup = () => `
 
 <!-- PRICING: packages are presets of the live calculator -->
 <section id="pricing"><span id="packages" class="vh"></span><div class="in">
-  <div class="hd"><div><p class="lab">${icon('tag')} แพ็กเกจและราคา</p><h2><span>เลือกจุดเริ่มต้น</span><span>ที่เหมาะกับคุณ.</span></h2></div><p>ขอบเขตชัดเจน วางแผนงบได้ตั้งแต่ต้น เลือกแพ็กเกจ หรือจัดฟีเจอร์และคำนวณราคาเอง<br><small style="font-size:15px">ราคาแพ็กเกจไม่รวม Hosting และ Domain ยืนยันขอบเขตงานก่อนเริ่มโปรเจกต์</small></p></div>
+  <div class="hd"><div><p class="lab">${icon('tag')} แพ็กเกจและราคา</p><h2><span>เลือกจุดเริ่มต้น</span><span>ที่เหมาะกับคุณ.</span></h2></div><p>ขอบเขตชัดเจน วางแผนงบได้ตั้งแต่ต้น เลือกแพ็กเกจ หรือจัดฟีเจอร์และคำนวณราคาเอง<br><small style="font-size:15px">ราคาแพ็กเกจไม่รวม Hosting และ Domain ยืนยันขอบเขตงานก่อนเริ่มโปรเจกต์</small><br><a href="/pricing">ดูตารางราคาทั้งหมด</a></p></div>
   <div id="seg" role="group" aria-label="เลือกแพ็กเกจ">${PRESETS.map((item, i) => `<button aria-pressed="${i === 1}">${item.name}</button>`).join("")}</div>
   <div id="pk">${PRESETS.map(packageCard).join("")}</div>
   <div id="calc"><div class="cg">

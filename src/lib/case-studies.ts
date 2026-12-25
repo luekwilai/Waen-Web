@@ -78,7 +78,7 @@ const caseStudies: Omit<CaseStudy, "slug">[] = [
       { title: "ติดต่อได้ทันที", text: "ปุ่มโทร LINE และ Facebook สำหรับผู้สนใจโครงการ" },
     ],
     stack: ["WordPress", "Elementor Pro", "Polylang", "Honeypot (anti-spam)", "Google Tag Manager"],
-    service: "corporate-website",
+    service: "real-estate-website",
   },
   {
     project: "Flying Turtle",
@@ -137,7 +137,7 @@ const caseStudies: Omit<CaseStudy, "slug">[] = [
       { title: "สร้างด้วย Breakdance", text: "ใช้ Breakdance builder ทำให้หน้าเว็บเบาและแก้ไขได้ง่าย" },
     ],
     stack: ["WordPress", "Breakdance", "Chaty", "WAENWEB PDPA Consent", "Google Site Kit"],
-    service: "corporate-website",
+    service: "factory-website",
   },
   {
     project: "LPS Hotel Supply",

@@ -120,7 +120,7 @@ onS();
 initWordmark(root,calm);
 
 /* ---------- liquid glass hero ---------- */
-const cv=$('#gl'),hero=$('#hero'),gl=cv.getContext('webgl2',{antialias:false,powerPreference:'high-performance'});
+const cv=$('#gl'),hero=$('#hero'),gl=cv.getContext('webgl2',{antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true});
 const FS=`#version 300 es
 precision highp float;uniform vec2 S;uniform vec3 B[4];uniform float R,K,M,D;uniform vec4 P;uniform sampler2D a0,a1,b0,b1;out vec4 o;
 const vec3 LI=vec3(.788,1.,.302),IN=vec3(.031,.157,.106);
@@ -150,23 +150,25 @@ const start=()=>{
   const U=n=>gl.getUniformLocation(pr,n),u={};['S','B','R','K','M','D','P','a0','a1','b0','b1'].forEach(n=>u[n]=U(n));gl.bindVertexArray(gl.createVertexArray());
   const cache={},tex=src=>cache[src]??=new Promise((ok,no)=>{const im=new Image;im.onload=()=>{try{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);ok(t)}catch(e){no(e)}};im.onerror=no;im.src=src});
   const pair=k=>Promise.all([tex(`/studio/img/${k}.webp`),tex(`/studio/img/s-${k}.webp`)]);
-  const order=[6,2,10,4,9,1,0,3,8,11,7,5];let at=0,A,Bt,mix=1,vis=true,last=0,t0=performance.now(),dpr,w,h,pan,unit,home=[],hold=-1,off=[0,0],mouse=null,auto=true,wait=0;
+  const order=[6,2,10,4,9,1,0,3,8,11,7,5];let at=0,A,Bt,mix=1,vis=true,last=0,t0=performance.now(),dpr,w,h,pan,unit,home=[],hold=-1,off=[0,0],mouse=null,auto=true,wait=0,low=false,scale=1,seen=0,late=0,stuck=0,huge=0;
+  /* a device that cannot keep up gets a smaller picture first, then a still one that only redraws when touched */
+  const rest=()=>calm||low,pace=gap=>{if(rest())return;if(gap>400&&++huge>1){low=true;return}if(++seen<5)return;stuck=gap>120?stuck+1:0;late=Math.max(0,late+(gap>55?1:-1));if(stuck>2||late>9&&scale<1)low=true;else if(late>9){scale=.55;late=0;size()}};
   let top=0;const HX=[10,34.6,59.2,84],HH=[64,37,52,64],b=HX.map(()=>({x:0,y:0,h:0,vx:0,vy:0,vh:0}));
   /* the picture is placed from where the words really end, never from guessed numbers */
-  const size=()=>{const m=spot(),s=!m.side;w=hero.clientWidth;h=hero.clientHeight;dpr=Math.min(devicePixelRatio||1,innerWidth<900?1.75:2,Math.sqrt(5.2e6/(w*h)));cv.width=w*dpr;cv.height=h*dpr;
+  const size=()=>{const m=spot(),s=!m.side;w=hero.clientWidth;h=hero.clientHeight;dpr=scale*Math.min(devicePixelRatio||1,innerWidth<900?1.75:2,Math.sqrt(5.2e6/(w*h)));cv.width=w*dpr;cv.height=h*dpr;
     const bar=innerWidth<=900?76:0,x0=Math.max(w*.52,m.right+24),base=s?m.cap-22:bar?h-26:h*.82,room=s?base-m.bottom-50:base-bar-34;top=s?m.bottom+14:bar?bar+8:60;
     pan=s?{x:w*.045,y:m.bottom+26,w:w*1.05}:{x:x0,y:bar?bar+12:h*.1,w:Math.min(w*.56,1100)};pan.h=h*1.4;unit=s?Math.min(w*.88/95,room/58):Math.min((bar?room*.72:h*.66)/64,(w-x0-w*.05)/95);
     const gx=s?(w-94*unit)/2:x0+w*.015,st=s?Math.min(1.3,room/(64*unit)):1.38;home=HX.map((x,i)=>({x:gx+x*unit,y:base,h:HH[i]*unit*st}));if(!b[0].h)b.forEach((q,i)=>Object.assign(q,{x:home[i].x,y:base+(calm?0:h*.5),h:calm?home[i].h:unit*20}))};
   const next=async()=>{const n=(at+1)%order.length;wait=1e9;const t=await pair(W[order[n]].key);A=Bt;Bt=t;at=n;mix=0;wait=0;$('#nm').textContent=W[order[n]].title;b.forEach((q,i)=>q.vh-=calm?0:(900+i*160));kick()};
-  const draw=now=>{const dt=Math.min(.033,(now-last)/1000||.016);last=now;const T=(now-t0)/1000;mix=calm?1:Math.min(1,mix+dt/1.1);wait+=dt;if(auto&&!calm&&wait>6.5){wait=-1e9;next()}
-    b.forEach((q,i)=>{let tx=home[i].x,ty=home[i].y,th=home[i].h;if(!calm){th*=1+.045*Math.sin(T*1.1+i*1.3);const sy=scrollY;ty+=sy*[.1,.42,.26,.02][i];th*=1+Math.min(.5,sy/h*[.9,.2,.5,1.2][i]);if(auto){const c=(T+1)%5;if(c>4&&i===2)tx+=Math.sin((c-4)*Math.PI*2)*unit*9}if(mouse&&hold<0){const d=(mouse[0]-tx)/(unit*30),k=Math.exp(-d*d);th*=1+.34*k;tx+=(mouse[0]-tx)*.1*k}}
+  const draw=now=>{const dt=Math.min(.033,(now-last)/1000||.016);last=now;const T=(now-t0)/1000;mix=rest()?1:Math.min(1,mix+dt/1.1);wait+=dt;if(auto&&!rest()&&wait>6.5){wait=-1e9;next()}
+    b.forEach((q,i)=>{let tx=home[i].x,ty=home[i].y,th=home[i].h;if(!rest()){th*=1+.045*Math.sin(T*1.1+i*1.3);const sy=scrollY;ty+=sy*[.1,.42,.26,.02][i];th*=1+Math.min(.5,sy/h*[.9,.2,.5,1.2][i]);if(auto){const c=(T+1)%5;if(c>4&&i===2)tx+=Math.sin((c-4)*Math.PI*2)*unit*9}if(mouse&&hold<0){const d=(mouse[0]-tx)/(unit*30),k=Math.exp(-d*d);th*=1+.34*k;tx+=(mouse[0]-tx)*.1*k}}
       if(top)th=Math.min(th,ty-top);if(hold===i&&mouse){tx=mouse[0]+off[0];ty=mouse[1]+off[1];th=home[i].h}
-      const k=hold===i?260:90,c=hold===i?26:11;if(calm){q.x=tx;q.y=ty;q.h=th}else{q.vx+=((tx-q.x)*k-q.vx*c)*dt;q.vy+=((ty-q.y)*k-q.vy*c)*dt;q.vh+=((th-q.h)*k-q.vh*c)*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.h+=q.vh*dt}});
-    gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.S,cv.width,cv.height);const r=10*unit;gl.uniform3fv(u.B,b.flatMap(q=>[q.x*dpr,(q.y-Math.max(q.h,r*2))*dpr,q.y*dpr]));gl.uniform1f(u.R,r*dpr);gl.uniform1f(u.K,unit*7*dpr);gl.uniform1f(u.M,mix);gl.uniform1f(u.D,dpr);gl.uniform4f(u.P,pan.x*dpr,(pan.y-(calm?0:scrollY*.18))*dpr,pan.w*dpr,pan.h*dpr);
+      const k=hold===i?260:90,c=hold===i?26:11;if(rest()){q.x=tx;q.y=ty;q.h=th}else{q.vx+=((tx-q.x)*k-q.vx*c)*dt;q.vy+=((ty-q.y)*k-q.vy*c)*dt;q.vh+=((th-q.h)*k-q.vh*c)*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.h+=q.vh*dt}});
+    gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.S,cv.width,cv.height);const r=10*unit;gl.uniform3fv(u.B,b.flatMap(q=>[q.x*dpr,(q.y-Math.max(q.h,r*2))*dpr,q.y*dpr]));gl.uniform1f(u.R,r*dpr);gl.uniform1f(u.K,unit*7*dpr);gl.uniform1f(u.M,mix);gl.uniform1f(u.D,dpr);gl.uniform4f(u.P,pan.x*dpr,(pan.y-(rest()?0:scrollY*.18))*dpr,pan.w*dpr,pan.h*dpr);
     [A[0],A[1],Bt[0],Bt[1]].forEach((t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u[['a0','a1','b0','b1'][i]],i)});gl.drawArrays(gl.TRIANGLES,0,3)};
-  let on=false;const loop=n=>{draw(n);on=vis&&!calm&&!document.hidden;if(on)requestAnimationFrame(loop)},kick=()=>{if(!on){on=true;last=performance.now();requestAnimationFrame(loop)}};
+  let on=false;const loop=n=>{pace(n-last);draw(n);on=vis&&!rest()&&!document.hidden;if(on)requestAnimationFrame(loop)},kick=()=>{if(!on){on=true;last=performance.now();requestAnimationFrame(loop)}};
   const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||hold>=0){mouse=pt(e);const q=mouse,hit=b.some(x=>Math.abs(q[0]-x.x)<10*unit&&q[1]>x.y-x.h&&q[1]<x.y);cv.style.cursor=hold>=0?'grabbing':hit?'grab':''}if(calm)kick()});hero.addEventListener('pointerleave',()=>{if(hold<0)mouse=null});
+  hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||hold>=0){mouse=pt(e);const q=mouse,hit=b.some(x=>Math.abs(q[0]-x.x)<10*unit&&q[1]>x.y-x.h&&q[1]<x.y);cv.style.cursor=hold>=0?'grabbing':hit?'grab':''}if(rest())kick()});hero.addEventListener('pointerleave',()=>{if(hold<0)mouse=null});
   cv.addEventListener('pointerdown',e=>{const p=pt(e);let i=-1,m=1e9;b.forEach((x,k)=>{const d=Math.abs(p[0]-x.x);if(d<12*unit&&p[1]>x.y-x.h-20&&p[1]<x.y+20&&d<m){m=d;i=k}});if(i<0)return;hold=i;mouse=p;off=[b[i].x-p[0],b[i].y-p[1]];auto=false;cv.setPointerCapture(e.pointerId)});
   const drop=()=>{hold=-1;if(matchMedia('(pointer:coarse)').matches)mouse=null};cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);
   $('#nx').onclick=()=>{auto=false;next()};
@@ -176,7 +178,9 @@ const start=()=>{
   size();pair(W[order[0]].key).then(t=>{A=Bt=t;kick()}).catch(()=>root.classList.add('nogl'));
 };
 const flat=()=>{root.classList.add('nogl');spot();resize(spot).observe($('.hc'));let k=0;$('#nx').onclick=()=>{k=(k+1)%W.length;$('#fall').src=`/studio/img/${W[k].key}.webp`;$('#nm').textContent=W[k].title}};
-try{gl?start():flat()}catch(e){console.warn(e);flat()}
+/* glass drawn by the processor instead of a graphics chip would freeze the page: use the plain bars there */
+const soft=()=>/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??gl.RENDERER)||'');
+try{gl&&!soft()?start():flat()}catch(e){console.warn(e);flat()}
 
 return()=>{dead=true;delete document.documentElement.dataset.sec;ac.abort();observers.forEach(o=>o.disconnect());gl?.getExtension('WEBGL_lose_context')?.loseContext()};
 }

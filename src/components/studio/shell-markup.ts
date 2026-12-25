@@ -29,7 +29,7 @@ export function footerMarkup({ home = false }: ShellOptions = {}) {
   <div><p>ออกแบบและพัฒนาเว็บไซต์ที่ตั้งใจทำเพื่อธุรกิจของคุณ</p><a href="${LINE_URL}" target="_blank" rel="noreferrer">LINE: thawatsak</a><a href="mailto:${EMAIL}">${EMAIL}</a></div>
   <nav aria-label="สำรวจ"><b>Explore</b><a href="${to("services")}">บริการ</a><a href="${to("process")}">ขั้นตอนการทำงาน</a><a href="/work">ผลงาน</a><a href="${to("pricing")}">แพ็กเกจ</a></nav>
   <nav aria-label="อ่าน"><b>Read &amp; know</b><a href="${to("articles")}">บทความ</a><a href="${to("faq")}">คำถามที่พบบ่อย</a><a href="/blog">อ่านบทความทั้งหมด</a><a href="${to("contact")}">ติดต่อเรา</a></nav>
-  <nav aria-label="บริการ"><b>Services</b>${SERVICES.map((service) => `<a href="/services/${service.slug}">${service.keyword}</a>`).join("")}</nav>
+  <nav aria-label="บริการ"><b>Services</b><a href="/pricing">ราคาทำเว็บไซต์</a>${SERVICES.map((service) => `<a href="/services/${service.slug}">${service.keyword}</a>`).join("")}</nav>
   <nav aria-label="กฎหมาย"><b>Legal</b><a href="/privacy-policy">นโยบายความเป็นส่วนตัว</a><a href="/terms-of-use">เงื่อนไขการใช้งาน</a></nav>
 </div>
 <div id="wm" aria-hidden="true">${[..."waenweb"].map((letter) => `<span>${letter}</span>`).join("")}</div>

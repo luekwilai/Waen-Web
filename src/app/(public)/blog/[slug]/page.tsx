@@ -6,6 +6,7 @@ import Link from "next/link"
 import { ArrowLeft, ArrowUpRight, Clock, Calendar } from "lucide-react"
 import Image from "next/image"
 import { getAllBlogPosts, getBlogPost } from "@/lib/blog"
+import { BLOG_ANSWERS } from "@/lib/blog-answers"
 import { getBlogCover } from "@/lib/blog-covers"
 import { renderMarkdown } from "@/lib/markdown"
 
@@ -52,10 +53,11 @@ export default async function BlogPostPage({ params }: Props) {
 
   const htmlContent = renderMarkdown(post.content)
   const image = getBlogCover(post)
+  const short = BLOG_ANSWERS[slug]
 
-  const jsonLd = {
-    "@context": "https://schema.org",
+  const article = {
     "@type": "BlogPosting",
+    ...(short && { abstract: short.answer }),
     headline: post.title,
     description: post.description,
     image: absoluteUrl(image),
@@ -63,7 +65,7 @@ export default async function BlogPostPage({ params }: Props) {
     dateModified: post.updated ?? post.date,
     inLanguage: "th-TH",
     mainEntityOfPage: { "@type": "WebPage", "@id": `https://waenweb.com/blog/${slug}` },
-    author: { "@type": "Organization", name: "WAENWEB" },
+    author: { "@type": "Organization", "@id": "https://waenweb.com/#organization", name: "WAENWEB", url: "https://waenweb.com/" },
     publisher: {
       "@type": "Organization",
       name: "WAENWEB",
@@ -71,6 +73,20 @@ export default async function BlogPostPage({ params }: Props) {
       logo: { "@type": "ImageObject", url: "https://waenweb.com/waenweb-logo-r1.svg" },
     },
     url: `https://waenweb.com/blog/${slug}`,
+  }
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      article,
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "หน้าแรก", item: "https://waenweb.com/" },
+          { "@type": "ListItem", position: 2, name: "บทความ", item: "https://waenweb.com/blog" },
+          { "@type": "ListItem", position: 3, name: post.title, item: `https://waenweb.com/blog/${slug}` },
+        ],
+      },
+    ],
   }
 
   const headings: { id: string; title: string }[] = []
@@ -92,7 +108,11 @@ export default async function BlogPostPage({ params }: Props) {
       </header>
       <div className={styles.reading}>
         <aside className={styles.sidebar}><nav aria-label="สารบัญบทความ"><p className={styles.eyebrow}>ในบทความนี้</p>{headings.map(h=><a href={`#${h.id}`} key={h.id}>{h.title}</a>)}</nav><Link className={styles.discuss} href="/#contact">มีโปรเจกต์ในใจ?<br /><strong>คุยกับเรา <ArrowUpRight size={16} aria-hidden="true" /></strong></Link></aside>
-        <article className={styles.prose} dangerouslySetInnerHTML={{ __html: content }} />
+        <div>
+          {short && <section className={styles.short} aria-labelledby="short-answer"><h2 id="short-answer">ตอบสั้น ๆ</h2><p>{short.answer}</p></section>}
+          <article className={styles.prose} dangerouslySetInnerHTML={{ __html: content }} />
+          {short && <nav className={styles.next} aria-label="บริการที่เกี่ยวข้อง"><p>ให้เราช่วยทำให้</p>{short.links.map((link) => <Link href={link.href} key={link.href}>{link.label} <ArrowUpRight size={17} aria-hidden="true" /></Link>)}</nav>}
+        </div>
       </div>
       <nav className={styles.related} aria-label="อ่านบทความต่อ">{[prev, next].filter(p=>p !== null).map(p=><Link href={`/blog/${p.slug}`} key={p.slug}><span>อ่านต่อ / {p.category}</span><strong className={styles.relatedTitle}>{p.title}</strong><ArrowUpRight size={22} aria-hidden="true" /></Link>)}</nav>
       <section className={styles.cta}><div><p className={styles.eyebrow}>FROM IDEAS TO YOUR WEBSITE</p><h2>เปลี่ยนไอเดีย<br />ให้เป็นเว็บไซต์ของคุณ.</h2><p>คุยเรื่องเป้าหมายและวางแผนเว็บไซต์ไปด้วยกัน</p></div><Link href="/#contact">เริ่มโปรเจกต์กัน <ArrowUpRight size={20} aria-hidden="true" /></Link></section>

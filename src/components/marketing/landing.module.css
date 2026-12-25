@@ -22,6 +22,7 @@
 .section{margin-top:clamp(56px,7vw,104px)}
 .section>h2,.prose h2{font-size:clamp(30px,3.8vw,52px);font-weight:700;line-height:1.28;letter-spacing:-.01em;margin:0 0 26px;text-wrap:balance}
 .prose{max-width:46em}.prose p{font-size:18px;line-height:1.8;margin:0 0 18px}
+.prose a{color:var(--cobalt);font-weight:600;text-decoration:underline;text-underline-offset:.25em}
 .checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 48px}
 .checklist li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1.5px solid var(--ink);font-size:18px}
 .checklist svg,.features svg{flex:none;margin-top:6px;color:var(--cobalt)}
@@ -47,5 +48,9 @@
 .shotDesktop,.shotMobile{display:block;width:100%;height:auto;object-fit:cover;object-position:top;box-shadow:0 0 0 1.5px var(--ink)}
 .shotDesktop{aspect-ratio:16/11;border-radius:32px}.shotMobile{aspect-ratio:9/18;border-radius:32px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 32px;margin:0}.facts div{border-top:1.5px solid var(--ink);padding:14px 0 20px}.facts dt{font-size:16px}.facts dd{margin:2px 0 0;font-size:21px;font-weight:600;line-height:1.4}
+.table{overflow-x:auto;margin:0 calc(-1*max(16px,3.2vw));padding:0 max(16px,3.2vw);-webkit-overflow-scrolling:touch}.table table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.5}
+.table caption{text-align:left;font-size:16px;padding-bottom:12px}.table th,.table td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-top:1.5px solid var(--ink)}.table thead td{border-top:0}.table thead th{border-top:0;font-size:18px;font-weight:700;white-space:nowrap}.table tbody th{font-weight:600}.table td{font-variant-numeric:tabular-nums}.table .num{text-align:right;white-space:nowrap;padding-right:0;padding-left:16px}
+.numbered{list-style:decimal;padding-left:1.4em;margin:0;display:grid;gap:14px;font-size:18px;line-height:1.75;max-width:44em}.numbered li::marker{font-weight:700;color:var(--cobalt)}
+@media(max-width:700px){.table table{font-size:15px}.table th,.table td{padding:12px 8px 12px 0}.table thead th{font-size:15px;white-space:normal}.table .num{padding-left:8px}.table thead .num{white-space:normal}}
 .chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 32px}.chips li{font-size:20px;font-weight:600}
 @media(max-width:700px){.shots{grid-template-columns:1fr}.shotMobile{max-width:230px;margin:0 auto}.primary,.secondary{flex:1 1 auto}.faq p{padding-right:0}}

@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, Check, Clock } from "lucide-react"
 import { StudioFooter, StudioNav } from "@/components/studio/studio-frame"
 import { packages } from "@/components/creative-home/home-content"
 import portfolioProjects from "@/components/creative-home/portfolio-data.json"
+import { CASE_STUDY_SLUGS } from "@/lib/case-study-slugs"
 import { SERVICES, getService } from "@/lib/services"
 import styles from "@/components/marketing/landing.module.css"
 
@@ -45,6 +46,13 @@ export default async function ServicePage({ params }: Props) {
   const projects = service.projects
     .map((title) => portfolioProjects.find((project) => project.title === title))
     .filter((project): project is (typeof portfolioProjects)[number] => Boolean(project))
+  const main = servicePackages[0]
+  const facts = service.facts ?? [
+    { label: "ราคาเริ่มต้น", value: `${main.price} บาท (แพ็กเกจ ${main.name})` },
+    { label: "ระยะเวลา", value: `${main.time} หลังเนื้อหาพร้อม` },
+    { label: "ชำระเงิน", value: "2 งวด งวดละ 50%" },
+    { label: "ไม่รวมในราคา", value: "Hosting และโดเมนรายปี" },
+  ]
   const otherServices = SERVICES.filter((s) => s.slug !== service.slug)
 
   const jsonLd = {
@@ -106,6 +114,14 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </header>
 
+        <section className={styles.section} aria-labelledby="facts-title">
+          <h2 id="facts-title">สรุปราคาและเงื่อนไข</h2>
+          <dl className={styles.facts}>
+            {facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}
+          </dl>
+          <p className={styles.note}><Link href="/pricing">ดูตารางราคาทำเว็บไซต์ทั้งหมด</Link></p>
+        </section>
+
         <section className={styles.section} aria-labelledby="audience-title">
           <h2 id="audience-title">เหมาะกับใคร</h2>
           <ul className={styles.checklist}>
@@ -148,7 +164,7 @@ export default async function ServicePage({ params }: Props) {
                 </article>
               ))}
             </div>
-            <p className={styles.note}>ราคาแพ็กเกจไม่รวม Hosting และ Domain · งานสั่งทำเริ่มต้น 10,000 บาท · ยืนยันขอบเขตงานก่อนเริ่มโปรเจกต์ · <Link href="/#pricing">ดูแพ็กเกจทั้งหมด</Link></p>
+            <p className={styles.note}>ราคาแพ็กเกจไม่รวม Hosting และ Domain · งานสั่งทำเริ่มต้น 10,000 บาท · ยืนยันขอบเขตงานก่อนเริ่มโปรเจกต์ · <Link href="/pricing">ดูราคาทั้งหมด</Link></p>
           </section>
         )}
 
@@ -156,15 +172,22 @@ export default async function ServicePage({ params }: Props) {
           <section className={styles.section} aria-labelledby="work-title">
             <h2 id="work-title">ผลงานที่เกี่ยวข้อง</h2>
             <div className={styles.grid}>
-              {projects.map((project) => (
-                <a className={styles.work} href={project.websiteUrl} target="_blank" rel="noreferrer" key={project.id}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- already optimised by the image CDN */}
-                  <img src={project.desktopImage} alt={`ตัวอย่างหน้าเว็บไซต์ ${project.title}`} loading="lazy" decoding="async" width={828} height={518} />
-                  <span>{project.category}</span>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                </a>
-              ))}
+              {projects.map((project) => {
+                const caseStudy = CASE_STUDY_SLUGS[project.title]
+                const card = (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- already optimised by the image CDN */}
+                    <img src={project.desktopImage} alt={`ตัวอย่างหน้าเว็บไซต์ ${project.title}`} loading="lazy" decoding="async" width={828} height={518} />
+                    <span>{project.category}</span>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                  </>
+                )
+                // Prefer our own case study; fall back to the live client site.
+                return caseStudy
+                  ? <Link className={styles.work} href={`/work/${caseStudy}`} key={project.id}>{card}</Link>
+                  : <a className={styles.work} href={project.websiteUrl} target="_blank" rel="noreferrer" key={project.id}>{card}</a>
+              })}
             </div>
           </section>
         )}

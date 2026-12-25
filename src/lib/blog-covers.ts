@@ -6,7 +6,6 @@ const LOCAL_COVERS: Record<string, string> = {
   "website-2026-trend-thurai-thai-tong-ru": "context-trends",
   "content-marketing-samnab-website-thurakit-thai": "context-content",
   "an-analytics-website-yang-rai-hai-pen-prayot-tor-thurakit": "context-analytics",
-  "tham-website-thurakit-rakha-thaurai": "cover-pricing-v2",
   "wordpress-vs-website-samret-rup-aukhrai-dee": "cover-wordpress-vs-builder-v2",
   "seo-khue-arai-thammai-website-thurakit-tong-tham": "cover-seo",
   "tham-web-ranchakha-ounlain-tong-priam-arai": "cover-ecommerce-prep",

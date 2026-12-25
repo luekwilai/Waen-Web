@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
         destination: "https://waenweb.com/:path*",
         permanent: true,
       },
+      // The pricing article became the full pricing page.
+      { source: "/blog/tham-website-thurakit-rakha-thaurai", destination: "/pricing", permanent: true },
     ];
   },
   // Clean URL for the standalone preview page (direct link only — not linked anywhere on the main site)

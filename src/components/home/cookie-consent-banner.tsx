@@ -2,19 +2,14 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { readConsent, saveConsent, type CookieConsent } from "@/lib/cookie-consent"
 import styles from "./cookie-consent-banner.module.css"
-
-type CookieConsent = "essential" | "all"
-
-const consentStorageKey = "waenweb-cookie-consent"
 
 export function CookieConsentBanner() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    let saved: string | null = null
-    try { saved = window.localStorage.getItem(consentStorageKey) } catch {}
-    if (saved === "essential" || saved === "all") return
+    if (readConsent()) return
 
     // Ask once the visitor starts reading, so the first screen stays clear.
     const ask = () => {
@@ -28,7 +23,7 @@ export function CookieConsentBanner() {
   }, [])
 
   const save = (value: CookieConsent) => {
-    try { window.localStorage.setItem(consentStorageKey, value) } catch {}
+    saveConsent(value)
     setOpen(false)
   }
 

@@ -18,6 +18,15 @@ const workCard = (work: Work) =>
 const sceneBox = (box: (typeof SCENE)[number]) =>
   `<div class="${box.role}" style="${box.style}">${box.style ? "<u></u>" : ""}${box.labels.map((label) => `<b>${label}</b>`).join("")}</div>`
 
+/** What the customer sees in each step, played out with an example bakery. */
+const JOURNEY = [
+  { icon: "message-circle", scene: `<div class="jc"><p>อยากให้ลูกค้าสั่งขนมปังผ่านเว็บ</p><p class="me">ลูกค้าสั่งจากมือถือเป็นหลักใช่ไหม</p><p>ใช่ ส่วนใหญ่สั่งตอนเช้า</p><p class="me">งั้นวางปุ่มสั่งไว้หน้าแรกเลย</p><div><b>หน้าแรก</b><b>เมนู</b><b>สั่งซื้อ</b></div></div>` },
+  { icon: "pen-tool", scene: `<div class="jd"><div class="js"><nav>ร้านขนมปัง<i></i></nav><div class="jh"><b>อบสดทุกเช้า</b><em>สั่งเลย</em></div><div class="jg"><i></i><i></i><i></i></div></div><p>ขอปุ่มใหญ่ขึ้นหน่อย</p><ul><li></li><li></li><li></li><li></li></ul></div>` },
+  { icon: "code-xml", scene: `<div class="jb"><pre><span>&lt;Header /&gt;</span><span>&lt;Hero title="อบสดทุกเช้า" /&gt;</span><span>&lt;Menu items={ขนมปัง} /&gt;</span><span>&lt;OrderButton /&gt;</span></pre><div class="js"><nav>ร้านขนมปัง<i></i></nav><div class="jh"><b>อบสดทุกเช้า</b><em>สั่งเลย</em></div><div class="jg"><i></i><i></i><i></i></div></div></div>` },
+  { icon: "send", scene: `<div class="jl"><div class="js"><nav>ร้านขนมปัง<i></i></nav><div class="jh"><b>อบสดทุกเช้า</b><em>สั่งเลย</em></div></div><ul><li>${icon("check")} แสดงผลบนมือถือ</li><li>${icon("check")} ปุ่มสั่งซื้อใช้งานได้</li><li>${icon("check")} สอนใช้งานแล้ว</li></ul></div>` },
+]
+const journeyStep = (step: (typeof STEPS)[number], i: number) =>
+  `<li class="j${i + 1}"><div class="jt">${icon(JOURNEY[i].icon)}<h4><button type="button" aria-expanded="false">${step.title}</button></h4><div class="jp"><p>${step.text}</p></div></div><div class="jx" aria-hidden="true">${JOURNEY[i].scene}</div></li>`
 const stepItem = (step: (typeof STEPS)[number], i: number) =>
   `<li class="stp"><small>ขั้นที่ ${i + 1} ${step.en}</small><h3>${step.title}</h3><p>${step.text}</p><ul class="tg">${step.tags.map((tag) => `<li>${icon("check")} ${tag}</li>`).join("")}</ul></li>`
 
@@ -35,7 +44,7 @@ export const homeMarkup = () => `
 <!-- HERO: sketch outside the glass, finished site inside it -->
 <header id="hero">
   <canvas id="gl" role="img" aria-label="แท่งกระจกสี่แท่งรูปโลโก้ waenweb ลากไปบนภาพร่างเว็บไซต์เพื่อเผยเว็บไซต์จริง"></canvas>
-  <img id="fall" src="/studio/img/svnp.webp" fetchpriority="high" width="760" height="1140" alt="ตัวอย่างเว็บไซต์ที่ออกแบบโดย waenweb">
+  <div id="fall" role="img" aria-label="ตัวอย่างเว็บไซต์ที่ออกแบบโดย waenweb"><div><img src="/studio/img/svnp.webp" fetchpriority="high" width="760" height="1140" alt=""></div></div>
   <div class="top"><a class="logo" href="#hero" aria-label="waenweb หน้าแรก"><svg viewBox="0 0 94 64" aria-hidden="true" fill="currentColor"><rect width="20" height="64" rx="10"/><rect x="24.6" y="27" width="20" height="37" rx="10"/><rect x="49.2" y="12" width="20" height="52" rx="10"/><rect x="74" width="20" height="64" rx="10"/></svg>waenweb<sup>®</sup></a><p>Available for your next project</p></div>
   <div class="hc">
     <h1><span>จากไอเดียของคุณ</span><span>สู่เว็บไซต์ที่ใช่.</span></h1>
@@ -43,7 +52,7 @@ export const homeMarkup = () => `
     <div class="go"><a class="b" href="#contact">คุยเรื่องเว็บไซต์ของคุณ ${icon('arrow-up-right')}</a><a class="b o" href="#pricing">ดูแพ็กเกจ ${icon('arrow-down')}</a></div>
     <ul class="two"><li>${icon('pen-tool')} ออกแบบเพื่อแบรนด์คุณ</li><li>${icon('code-xml')} พัฒนาอย่างใส่ใจ</li></ul>
   </div>
-  <div class="cap"><div><strong id="nm" aria-live="polite">SV AND P</strong><span class="dh">${icon('move-horizontal')} ลากแท่งกระจกได้</span></div><button class="b" id="nx">เว็บถัดไป ${icon('arrow-right')}</button></div>
+  <div class="cap"><div><strong id="nm">SV AND P</strong><span class="dh">${icon('move-horizontal')} ลากแท่งกระจกได้</span></div><button class="rb" id="pz" type="button" aria-label="หยุดเลื่อน">${icon('pause')}</button><button class="b" id="nx">เว็บถัดไป ${icon('arrow-right')}</button></div>
 </header>
 
 <main id="main">
@@ -75,7 +84,7 @@ export const homeMarkup = () => `
     <article class="d5"><header><h3>มีคนช่วยดูแลต่อ</h3><p>อัปเดตระบบ แก้ไขปัญหา และให้คำแนะนำ หลังเว็บไซต์ของคุณเปิดใช้งาน</p></header>
       <div class="dm"><p class="try">${icon('pointer')} แตะปุ่มเพื่อดูการทำงาน</p><ul class="up" id="up"><li>${icon('refresh-cw')} อัปเดตระบบ<i></i></li><li style="--dl:.25s">${icon('wrench')} แก้ไขปัญหา<i></i></li><li style="--dl:.5s">${icon('message-circle')} ให้คำแนะนำ<i></i></li></ul><button class="b" id="fx">ลองส่งงานให้ทีมดูแล</button></div></article>
     <article class="d6"><header><h3>รู้ทุกขั้นตอนของงาน</h3><p>วางแผนร่วมกันตั้งแต่เริ่ม พร้อมกำหนดส่งมอบที่ตกลงกันอย่างชัดเจน</p></header>
-      <div class="dm"><p class="try">${icon('pointer')} แตะแต่ละขั้นเพื่อดูว่าเราทำอะไร</p><div class="ln" id="ln">${STEPS.map((step) => `<button>${step.title}</button>`).join("")}</div><p id="lt" aria-live="polite" style="font-size:18px"></p></div></article>
+      <div class="dm"><p class="try">${icon('pointer')} แตะแต่ละขั้น ดูตัวอย่างงานร้านขนมปังว่าคุณจะได้เห็นอะไร</p><ol class="ln" id="ln">${STEPS.map(journeyStep).join("")}</ol></div></article>
   </div>
   <nav class="sv" aria-label="บริการของเรา"><p><b>ดูรายละเอียดและราคาแต่ละบริการ</b></p>${SERVICES.map((service) => `<a class="b o" href="/services/${service.slug}">${service.keyword} ${icon("arrow-up-right")}</a>`).join("")}</nav>
 </section>

@@ -153,7 +153,7 @@ void main(){vec2 p=vec2(gl_FragCoord.x,S.y-gl_FragCoord.y);float d=sd(p);vec3 c=
  o=vec4(c,1.);}`;
 const spot=()=>{const o=hero.getBoundingClientRect(),q=document.createRange();q.selectNodeContents($('.hc h1'));const bottom=Math.max($('.go').getBoundingClientRect().bottom,$('.two').getBoundingClientRect().bottom)-o.top;hero.style.setProperty('--pt',bottom+'px');return{side:getComputedStyle(hero).getPropertyValue('--side').trim()==='1',right:Math.max(...[...q.getClientRects()].map(r=>r.right))-o.left,bottom,cap:$('.cap').getBoundingClientRect().top-o.top}};
 /* the sample websites scroll by without end: one page every PAGE seconds, L is a page plus the gap below it */
-const order=[6,2,10,4,9,1,0,3,8,11,7,5],PAGE=16,L=1.04,site=i=>W[order[i%order.length]];
+const order=[6,2,10,4,9,1,0,3,8,11,7,5],PAGE=40,L=1.04,site=i=>W[order[i%order.length]];
 let paused=false,onPlay=()=>{};
 const name=(i,tap)=>{const n=$('#nm');n.setAttribute('aria-live',tap?'polite':'off');if(n.textContent!==site(i).title)n.textContent=site(i).title};
 $('#pz').hidden=calm;$('#pz').onclick=e=>{paused=!paused;const b=e.currentTarget;b.innerHTML=icon(paused?'play':'pause');b.setAttribute('aria-label',paused?'เลื่อนต่อ':'หยุดเลื่อน');onPlay()};
@@ -200,7 +200,7 @@ const flat=(at=0)=>{root.classList.add('nogl');spot();resize(spot).observe($('.h
   const img=i=>{const m=new Image(760,1140);m.alt='';m.src=`/studio/img/${site(i).key}.webp`;return m};
   const step=()=>{run.replaceChildren(...[0,1,2].map(k=>run.querySelector(`[data-i="${at+k}"]`)??img(at+k)));[...run.children].forEach((m,k)=>m.dataset.i=at+k);if(calm)return;
     an=run.animate([{transform:'none'},{transform:`translateY(${-100/3}%)`}],{duration:PAGE*1000,fill:'forwards'});if(paused||!mv)an.pause();an.onfinish=()=>{if(dead)return;const o=an;at++;name(at);step();o.cancel()}};
-  $('#nx').onclick=()=>{if(calm){at++;step()}else{an.playbackRate=14;an.play();name(at+1,true);return}name(at,true)};
+  $('#nx').onclick=()=>{if(calm){at++;step()}else{an.playbackRate=PAGE/1.2;an.play();name(at+1,true);return}name(at,true)};
   onPlay=()=>paused?an?.pause():an?.play();name(at);step();
   watch(e=>{mv=e[0].isIntersecting;if(!an||calm)return;mv&&!paused?an.play():an.pause()}).observe(hero)};
 /* glass drawn by the processor instead of a graphics chip would freeze the page: use the plain bars there */
